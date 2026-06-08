@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沙門タロット — 仏陀に帰依した人々の大アルカナ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Noto+Serif+JP:wght@300;400;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0e0b07;
+  --bg2:      #16110a;
+  --border:   #3a2e1a;
+  --gold:     #c8a84b;
+  --gold2:    #e8c96a;
+  --gold-dim: #6b5520;
+  --crimson:  #8b1a1a;
+  --saffron:  #d4820a;
+  --jade:     #2d5a3d;
+  --cream:    #f0e8d0;
+  --text:     #d8cbb0;
+  --dim:      #7a6a50;
+  --lotus:    #c46080;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Serif JP', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── 背景装飾 ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,168,75,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(45,90,61,0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── ヘッダー ── */
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 56px 20px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-ornament {
+  font-size: 18px;
+  color: var(--gold-dim);
+  letter-spacing: 0.5em;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(22px, 5vw, 48px);
+  color: var(--gold2);
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-shadow: 0 0 40px rgba(200,168,75,0.4);
+  animation: goldPulse 4s ease-in-out infinite;
+}
+
+@keyframes goldPulse {
+  0%,100% { text-shadow: 0 0 40px rgba(200,168,75,0.4); }
+  50%      { text-shadow: 0 0 60px rgba(200,168,75,0.7), 0 0 100px rgba(200,168,75,0.2); }
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 0.25em;
+  margin-top: 10px;
+  font-weight: 300;
+}
+
+.sanskrit {
+  font-size: 20px;
+  color: var(--gold-dim);
+  margin-top: 12px;
+  letter-spacing: 0.3em;
+}
+
+/* ── タブ ── */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  padding: 16px 32px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.tab-btn:last-child { border-right: none; }
+
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.tab-btn:hover { color: var(--gold); }
+.tab-btn.active { color: var(--gold2); }
+.tab-btn.active::after { transform: scaleX(1); }
+
+/* ── スクリーン共通 ── */
+.screen { display: none; position: relative; z-index: 1; }
+.screen.active { display: block; }
+
+/* ── ギャラリー ── */
+#gallery-screen { padding: 40px 20px 60px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card-thumb {
+  cursor: pointer;
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  transition: all 0.3s;
+  overflow: hidden;
+}
+
+/* 細密画風の角装飾 */
+.card-thumb::before,
+.card-thumb::after {
+  content: '✦';
+  position: absolute;
+  font-size: 10px;
+  color: var(--gold-dim);
+  transition: color 0.3s;
+  z-index: 2;
+}
+.card-thumb::before { top: 6px; left: 6px; }
+.card-thumb::after  { bottom: 6px; right: 6px; }
+
+.card-thumb:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 24px rgba(200,168,75,0.25), inset 0 0 24px rgba(200,168,75,0.04);
+  transform: translateY(-3px);
+}
+.card-thumb:hover::before,
+.card-thumb:hover::after { color: var(--gold); }
+
+.card-img-wrap {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s, filter 0.3s;
+  filter: saturate(0.85) brightness(0.95);
+}
+
+.card-thumb:hover .card-img-wrap img {
+  transform: scale(1.06);
+  filter: saturate(1.1) brightness(1.05);
+}
+
+.card-label {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.card-number {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--gold-dim);
+  letter-spacing: 0.3em;
+}
+
+.card-name-ja {
+  font-size: 11px;
+  color: var(--text);
+  margin-top: 3px;
+}
+
+.card-name-person {
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── オラクル ── */
+#oracle-screen {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+  text-align: center;
+}
+
+.oracle-intro {
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  line-height: 2;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+.draw-wrap {
+  display: inline-block;
+  position: relative;
+}
+
+.draw-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  padding: 18px 56px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+.draw-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,168,75,0.15), rgba(200,168,75,0.05));
+  transform: translateX(-100%);
+  transition: transform 0.4s;
+}
+
+.draw-btn:hover::before { transform: translateX(0); }
+.draw-btn:hover {
+  box-shadow: 0 0 32px rgba(200,168,75,0.35);
+  letter-spacing: 0.5em;
+}
+
+.draw-btn span { position: relative; z-index: 1; }
+
+/* ── 結果 ── */
+.oracle-result { display: none; margin-top: 56px; }
+.oracle-result.visible { display: block; }
+
+.result-reveal {
+  animation: revealCard 0.8s ease forwards;
+}
+
+@keyframes revealCard {
+  0%   { opacity: 0; transform: translateY(30px) scale(0.95); filter: brightness(2) blur(4px); }
+  60%  { filter: brightness(1.3) blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+}
+
+.result-img-wrap {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.result-img {
+  width: 220px;
+  max-width: 75vw;
+  display: block;
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 4px rgba(200,168,75,0.1),
+    0 0 48px rgba(200,168,75,0.3),
+    0 8px 32px rgba(0,0,0,0.6);
+}
+
+.result-img.reversed { transform: rotate(180deg); }
+
+.result-corner {
+  position: absolute;
+  font-size: 14px;
+  color: var(--gold);
+}
+.result-corner.tl { top: -8px; left: -8px; }
+.result-corner.br { bottom: -8px; right: -8px; }
+
+.reversed-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--crimson);
+  margin-top: 10px;
+}
+
+.result-num {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--gold-dim);
+  margin-bottom: 6px;
+}
+
+.result-name-en {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  color: var(--gold2);
+  letter-spacing: 0.1em;
+}
+
+.result-name-ja {
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  margin: 4px 0 4px;
+}
+
+.result-person {
+  font-size: 16px;
+  color: var(--cream);
+  letter-spacing: 0.15em;
+  margin-bottom: 6px;
+}
+
+.result-keyword {
+  font-size: 12px;
+  color: var(--saffron);
+  letter-spacing: 0.2em;
+  margin-bottom: 28px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: var(--gold-dim);
+  font-size: 12px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim));
+}
+.divider::after { background: linear-gradient(90deg, var(--gold-dim), transparent); }
+
+.result-gatha {
+  font-size: 12px;
+  color: var(--dim);
+  font-style: italic;
+  line-height: 1.9;
+  padding: 16px 20px;
+  border-left: 2px solid var(--gold-dim);
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.result-body {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--text);
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+.result-question {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--jade);
+  color: #6dbb8a;
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  text-align: left;
+}
+
+.result-upright-rev {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.pos-box {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.pos-box .pos-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  margin-bottom: 6px;
+}
+
+.pos-box.up .pos-label { color: var(--gold); }
+.pos-box.rev .pos-label { color: var(--crimson); }
+
+/* ── モーダル ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 500;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-overlay.open {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal-inner {
+  background: var(--bg2);
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 0 80px rgba(200,168,75,0.15);
+  max-width: 780px;
+  width: 100%;
+  margin: auto;
+  padding: 40px;
+  position: relative;
+  animation: modalIn 0.35s ease;
+}
+
+/* モーダルの四隅装飾 */
+.modal-inner::before,
+.modal-inner::after {
+  content: '❖';
+  position: absolute;
+  font-size: 16px;
+  color: var(--gold-dim);
+}
+.modal-inner::before { top: 12px; left: 16px; }
+.modal-inner::after  { bottom: 12px; right: 16px; }
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(-10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--dim);
+  background: none;
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.modal-close:hover { color: var(--gold); border-color: var(--gold); }
+
+.modal-layout {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.modal-img {
+  width: 180px;
+  flex-shrink: 0;
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 0 24px rgba(200,168,75,0.2);
+  display: block;
+}
+
+.modal-text { flex: 1; min-width: 240px; }
+
+.modal-num {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--gold-dim);
+  margin-bottom: 4px;
+}
+
+.modal-name-en {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  color: var(--gold2);
+  line-height: 1.2;
+}
+
+.modal-name-ja {
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  margin: 4px 0;
+}
+
+.modal-person {
+  font-size: 18px;
+  color: var(--cream);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.modal-gatha {
+  font-size: 11px;
+  color: var(--dim);
+  font-style: italic;
+  line-height: 1.9;
+  padding: 10px 14px;
+  border-left: 2px solid var(--gold-dim);
+  margin: 12px 0;
+}
+
+.modal-body {
+  font-size: 12px;
+  line-height: 1.95;
+  color: var(--text);
+  white-space: pre-wrap;
+  margin-top: 10px;
+}
+
+.modal-question {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--jade);
+  color: #6dbb8a;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.modal-upright {
+  font-size: 11px;
+  color: var(--gold);
+  margin-top: 10px;
+  letter-spacing: 0.05em;
+}
+.modal-upright span { color: var(--dim); font-size: 10px; margin-right: 6px; letter-spacing: 0.2em; }
+
+.modal-reversed {
+  font-size: 11px;
+  color: #b05050;
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+.modal-reversed span { color: var(--dim); font-size: 10px; margin-right: 6px; letter-spacing: 0.2em; }
+
+/* responsive */
+@media (max-width: 500px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .modal-inner { padding: 24px 16px; }
+  .modal-img { width: 120px; }
+  .result-upright-rev { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">❖ ❖ ❖</div>
+  <h1>沙門タロット</h1>
+  <div class="subtitle">仏陀に帰依した人々の大アルカナ　二十二枚</div>
+  <div class="sanskrit">॥ सद्धर्म ॥</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('gallery', this)">Gallery</button>
+  <button class="tab-btn" onclick="switchTab('oracle', this)">Oracle Draw</button>
+</div>
+
+<div id="gallery-screen" class="screen active">
+  <div class="gallery-grid" id="gallery"></div>
+</div>
+
+<div id="oracle-screen" class="screen">
+  <p class="oracle-intro">
+    問いを持つ者よ、一枚を引け。<br>
+    二十二の変容が、あなたを待っている。
+  </p>
+  <div class="draw-wrap">
+    <button class="draw-btn" onclick="drawCard()"><span>一枚を引く</span></button>
+  </div>
+  <div class="oracle-result" id="oracle-result"></div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="closeModalBg(event)">
+  <div class="modal-inner" id="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕ CLOSE</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+  {
+    num: "0", nameEn: "THE FOOL", nameJa: "愚者", person: "ラーフラ（Rahula）",
+    img: "https://assets.st-note.com/img/1780362205-MpCS71vsJ9rQYTVIN3ay5cdA.png",
+    gatha: "星を見る者は天の巡りを知り、業を知る者は世の利益のために働く。知恵と星の学問は内なる道を成就させ、仏の教えと行いによって世界は動く。",
+    upright: "新しい旅の始まり。手放すことへの勇気。無垢な信頼とともに踏み出す一歩。計算なき出発が、最も遠くへ連れていく。",
+    reversed: "出発を先延ばしにしている。執着が足を引っ張っている。準備が整うのを待ちすぎて、旅そのものを忘れかけている。",
+    body: `王子として生まれた少年が、裸足で道を歩いている。左手には托鉢の鉢、右の遠景には父の後ろ姿が光の中に溶けていく。足元には捨てられた王冠と宝飾品、武器、玩具。左後方の宮殿から誰かが手を伸ばしているが、少年はもう振り返らない。菩提樹の葉が一枚、風に舞っている。`,
+    question: "あなたが手放すことを恐れているものは、本当に必要なものですか。"
+  },
+  {
+    num: "I", nameEn: "THE MAGICIAN", nameJa: "魔術師", person: "目連（Moggallana）",
+    img: "https://assets.st-note.com/img/1780362376-QPdUFAYC2Bc8k91wlfOnIZbe.png",
+    gatha: "すべての世界を神通力で歩き回る者の言葉は真実となり、願いは成就する。天上も地下も地上も見通すその力ゆえに、神々も悪魔も必ずや幻を超える。",
+    upright: "潜在能力の発揮。意志と技術の統合。上下・天地を見通す洞察力。持てる力をすべて世界のために使う時。",
+    reversed: "力の誇示。操作や支配への傾き。能力があるゆえの慢心。技術は持っているが、方向を見失っている。",
+    body: `燃える光輪を頭に戴いた比丘が、夜空に向かって右手を高く掲げている。天には太陽と月が同時に輝き、左には天界の宮殿、右には地獄の業火と苦しむ者たちの段が描かれている。足元には大蛇が巻きつき、蓮の池が広がる。神々も悪魔も、この比丘の言葉に従う。`,
+    question: "あなたの持つ力は、誰のために使われていますか。"
+  },
+  {
+    num: "II", nameEn: "THE HIGH PRIESTESS", nameJa: "女教皇", person: "勝鬘夫人（Shrimala）",
+    img: "https://assets.st-note.com/img/1780362607-npxP5AyqeRG7TZEvXCB4Y6h0.png",
+    gatha: "あらゆる生きとし生けるものに智慧として宿る女神に、幾度も幾度も礼拝する。智慧を与えよ、大女神よ、信仰を与えよ、あなたに礼拝する。",
+    upright: "内なる知恵への信頼。直観と学識の統合。言葉にされていない真実を守る力。深く読み、深く聞く時。",
+    reversed: "知識の独占。表面だけの信仰。本当のことを言わずにいる。智慧が傲慢さに変わりかけている。",
+    body: `蓮池を背に玉座に座る女性は、右手に巻物を、膝の上に経典を開いて持つ。頭上には黄金の光輪。四人の侍女が両側で合掌している。足元には獅子が伏せている。薄い帳が場を包み、背後の寺院が霞む。`,
+    question: "あなたはすでに知っている。それを声に出す勇気がありますか。"
+  },
+  {
+    num: "III", nameEn: "THE EMPRESS", nameJa: "女帝", person: "アンバパーリー（Ambapali）",
+    img: "https://assets.st-note.com/img/1780362701-yoS7GNwgIROTMeCAp69xZU8H.png",
+    gatha: "あらゆる生きとし生けるものに輝きとして宿る女神に、幾度も幾度も礼拝する。智慧よ、ラクシュミーよ、名声よ、栄養よ、忍耐よ、智性よ、信仰よ、活力よ。",
+    upright: "豊穣と寛大さ。美と生命力の解放。与えることの喜び。世俗の成功を慈悲へと変換する力。",
+    reversed: "美への執着。与えることへのためらい。豊かさを抱え込んでいる。手放す前に値踏みしている。",
+    body: `深緑の衣を纏った女性が、黄金の果実の盆を両手に捧げ持っている。背後にはマンゴーの木と侍女たち、孔雀。遠景では仏陀と比丘たちが食事の席に着いている。足元には宝石箱と貨幣、蓮の花。右下隅に白衣の女性が念珠を繰っている——出家後の彼女自身の姿だろうか。`,
+    question: "あなたの豊かさは、誰かのために流れていますか。"
+  },
+  {
+    num: "IV", nameEn: "THE EMPEROR", nameJa: "皇帝", person: "アショーカ王（Ashoka）",
+    img: "https://assets.st-note.com/img/1780363151-Dlv93q5i8xdMB4Q1aTmEJpjG.png",
+    gatha: "賢明にして民の幸福を願い、法によって大地を守る者こそ王と呼ばれる。カリンガの戦いの苦しみを見て心が揺れ、非暴力こそ最高の法と王は目覚めた。",
+    upright: "権威と責任の統合。過ちを経た後の真の指導力。法による統治。暴力から非暴力への転換点。",
+    reversed: "権力の乱用。過去の過ちを認めない。強さを慈悲と混同している。支配と保護を取り違えている。",
+    body: `黄金の玉座に座る王は、左手に笏、右手を膝に置いている。背後には戦場の焦土と煙、右には比丘が語りかけている。玉座の両脇にはアショーカ柱の獅子。左の石柱には勅令が刻まれている——慈悲、真実、非暴力、法は勝つ。足元には折れた剣と蓮の花。`,
+    question: "あなたの力は、恐れから来ていますか。それとも慈悲から来ていますか。"
+  },
+  {
+    num: "V", nameEn: "THE HIEROPHANT", nameJa: "法王", person: "マハーカッサパ（Mahakassapa）",
+    img: "https://assets.st-note.com/img/1780363371-SR0LBgric5aoUNxE8XZyCdmA.png",
+    gatha: "法は世の人々の幸福のために説かれた。ローカヒターヤ、ローカッサ・スカーヤ。",
+    upright: "伝統と継承。教えを守り伝える責任。組織と規律の力。師から弟子へと流れる智慧の連鎖。",
+    reversed: "形式への固執。内容を失った権威。変化を拒む保守性。伝えることより守ることに傾きすぎている。",
+    body: `洞窟の入り口に石の台座を設け、老いた比丘が結跏趺坐している。顔は厳しく、皮膚は年輪を重ねた樹皮のようだ。黄金の光輪。眼下には山腹を埋め尽くす無数の比丘たちが合掌している。両脇には棕櫚葉の経典の束、足元には燭台の炎。背後の洞窟の暗闇から星空が見える。`,
+    question: "あなたは誰かに受け取ったものを、次の誰かへ渡していますか。"
+  },
+  {
+    num: "VI", nameEn: "THE LOVERS", nameJa: "恋人", person: "ナンダ（Nanda）",
+    img: "https://assets.st-note.com/img/1780363864-0gMZC9dhFKE8NBfz6TDnSlQY.png",
+    gatha: "人には常に二つの道がある。善を求める道と、快楽を求める道。",
+    upright: "決断の時。二つの道の自覚。愛と信仰の間で正直に立つこと。選択そのものが成長をもたらす。",
+    reversed: "優柔不断。どちらも選べずに立ち尽くしている。欲望と理想の間で消耗している。選ばないことが最大の損失になりつつある。",
+    body: `森の道の中央に比丘が立っている。左手から美しい女性の幻影が手を伸ばしてくる——背後には花咲く宮殿。右手の道の奥では仏陀の後ろ姿が光の中に遠ざかっていく。足元には王冠と装飾品が落ちている。比丘の顔は左を向きながら、足は右へ向いている。`,
+    question: "あなたは今、何に引き戻されていますか。"
+  },
+  {
+    num: "VII", nameEn: "THE CHARIOT", nameJa: "戦車", person: "アングリマーラ（Angulimala）",
+    img: "https://assets.st-note.com/img/1780364108-hjLHdSEzsQFiw08OMXt2CJce.png",
+    gatha: "私はかつて悪しき者、指の飾りをまとう殺人者であった。仏を見てこの意識は変わり、暴力から慈悲へ、その勝利は永遠に続く。",
+    upright: "制御と方向転換。暴力から慈悲への転換。どんな過去からも変容は可能。意志によって運命を変える瞬間。",
+    reversed: "衝動のままに突き進んでいる。制御を失った力。過去の業に引きずられている。速さが方向を見失わせている。",
+    body: `黒髪を乱した大男が、指の首飾りを胸に下げたまま森の道を走っている。手には剣、足元には投げ捨てた別の剣。背後では村が炎に包まれ、人々が逃げ惑っている。しかし彼の目は前方の光に向けられている——道の奥に、仏陀の後ろ姿が輝いている。`,
+    question: "あなたが今走っているのは、何かから逃げているのですか。それとも何かへ向かっているのですか。"
+  },
+  {
+    num: "VIII", nameEn: "STRENGTH", nameJa: "力", person: "ソーナ（Sona）",
+    img: "https://assets.st-note.com/img/1780364233-BgHo0np9OCvNtKIXfJ7Tljyr.png",
+    gatha: "勇気、忍耐、活力、清潔さ、無害、高慢でないこと——これらは神聖な資質である。琴のように、中ほどに張られた弦にこそ音がある。",
+    upright: "調和した努力。強さの静かな発揮。中道の体現。極端に走らず、着実に歩み続ける力。",
+    reversed: "過度の努力による燃え尽き。または怠惰への逃避。張りすぎても切れ、緩めすぎても音が出ない。",
+    body: `比丘が一本の砂利道を夕暮れの光の中で歩いている。頭上には柔らかな光輪。道の傍らの壁には琵琶が一本かけられている——弦は切れていない。蓮が道の両脇に咲き、遠景には寺院のシルエット。表情は穏やかで、焦りがない。道は曲がりくねりながらも前へ続いている。`,
+    question: "あなたは今、張りすぎていますか。それとも緩みすぎていますか。"
+  },
+  {
+    num: "IX", nameEn: "THE HERMIT", nameJa: "隠者", person: "舎利弗（Sariputta）",
+    img: "https://assets.st-note.com/img/1780364435-9ZqYoNmQ1eM6FpIv3VWsbnkc.png",
+    gatha: "自らを灯明とせよ。自らを拠り所とせよ。法を拠り所とせよ。仏の教えに帰依する。",
+    upright: "内省と探求。自らが灯台となること。孤独の中の知恵。一人で歩くことで初めて見えてくるものがある。",
+    reversed: "孤立への逃避。光を隠している。内向きすぎて世界との接点を失っている。知恵が共有されず、自分の中で止まっている。",
+    body: `夕暮れから夜へ変わる時刻、高い丘の上で老いた比丘が燈明を手に歩いている。もう一方の手には経典。傍らには白鷺が一羽寄り添っている。遥か眼下には灯りをともした町が広がっている。道の下方には小さな人影——弟子だろうか、あるいは迷い人だろうか。星空に一番星が瞬いている。`,
+    question: "あなたの光は、自分のためだけに灯っていますか。"
+  },
+  {
+    num: "X", nameEn: "WHEEL OF FORTUNE", nameJa: "運命の輪", person: "那先比丘（Nagasena）",
+    img: "https://assets.st-note.com/img/1780364531-XWEpeDlcG6kx1vqLY4JHyNIb.png",
+    gatha: "車軸があるから車はあるのではない。五蘊の集まりに自我はなく、そこに個としての実体もない。諸行は無常、生じたものは必ず滅する。",
+    upright: "運命の転換点。問いと答えの出会い。異なる世界観の対話。思い込みが解体される瞬間。",
+    reversed: "変化への抵抗。自分の枠組みに固執している。問いを立てることを恐れている。車輪は回っているのに、目を閉じている。",
+    body: `蝋燭の炎を挟んで、袈裟の比丘とギリシャ甲冑の王が向かい合って座っている。中央の床には車輪が分解されて置かれている——轂、輻、輞がばらばらに。両者の足元にはギリシャ語とサンスクリットの巻物。背後の大きな法輪には、天界・人間界・地獄の六道が細密に描かれている。マンゴーが一つ、床に置かれている。`,
+    question: "あなたが「私」と呼んでいるものは、車輪のどの部品ですか。"
+  },
+  {
+    num: "XI", nameEn: "JUSTICE", nameJa: "正義", person: "ウパーリ（Upali）",
+    img: "https://assets.st-note.com/img/1780364730-aUyXq6oRDIe3zwOhit8J4pFv.png",
+    gatha: "律は善人の清浄の証である。平静があって揺るがぬところに法は輝く。私には慢心なく、妄執なく、貪りなく、怒りなし。",
+    upright: "公正と清廉。感情に左右されない判断。規律の守護。身分でなく行いによって測ること。",
+    reversed: "杓子定規な適用。慈悲を欠いた正義。権威への盲従。あるいは逆に、情に流されて公正さを失っている。",
+    body: `中央に比丘が結跏趺坐し、低い机の上の経典に手を添えている。左右に一人ずつの比丘が向かい合って座り、一方は合掌し、一方は手を差し伸べている。左後方には散髪道具——かつて理髪師だった証。天秤が木の枝から吊るされ、完璧に水平を保っている。`,
+    question: "あなたは誰かを裁く前に、法そのものに問いかけましたか。"
+  },
+  {
+    num: "XII", nameEn: "THE HANGED MAN", nameJa: "吊るされた男", person: "ミリンダ王（Milinda）",
+    img: "https://assets.st-note.com/img/1780364919-4JnCNath38AqRwlDQkMmZ5e1.png",
+    gatha: "あるがままに見る者こそ真に見る。邪見は滅びる。",
+    upright: "価値観の転倒。新しい視点の獲得。知的な降伏。答えを急がず、問いの中に留まる勇気。",
+    reversed: "思考の袋小路。プライドが邪魔をして降参できない。答えを求めすぎて問い自体を壊している。",
+    body: `ギリシャ人の王が、王冠を脇に置いて床に座り込んでいる。頭を左手で抱え、思索に沈んでいる。向かいには比丘が燈明を差し出している。床の中央には車輪が分解されている。王の左の巻物にはギリシャ語で「人間とは何か、魂とは何か、自我とは何か」と書かれている。背後の回廊の向こうに星空と仏塔。`,
+    question: "あなたは今、答えが出ないことに耐えられていますか。"
+  },
+  {
+    num: "XIII", nameEn: "DEATH", nameJa: "死神", person: "パターチャーラー（Patachara）",
+    img: "https://assets.st-note.com/img/1780365073-ePgF3rEmwYVyk5f8TsjvdDQR.png",
+    gatha: "川が海へ流れるように、すべての苦しみは仏へと向かう。",
+    upright: "根本的な変容。終わりは始まりの別名。すべてを失った後に現れるもの。死は扉である。",
+    reversed: "変化への恐怖。終わりを認めることができない。しがみつくことで苦しみが長引いている。",
+    body: `白い布を引き裂いたような衣の女性が、濁った川の岸に立っている。髪は乱れ、目は虚ろだ。左後方には崩れた小屋、倒れた木、霞の中に消えていく人影。しかし川の向こう岸では仏陀が右手を上げて立っている。川面には蓮の花が浮かび、女性と仏陀の間をつないでいる。嵐雲は彼女の側だけに垂れ込め、仏陀の側は夜明けの金色に染まっている。`,
+    question: "あなたが失ったものの中に、まだ気づいていない自由がありませんか。"
+  },
+  {
+    num: "XIV", nameEn: "TEMPERANCE", nameJa: "節制", person: "給孤独長者（Anathapindika）",
+    img: "https://assets.st-note.com/img/1780365133-N9kteEao8l0Wc21fbgF4KpTJ.png",
+    gatha: "財産は享受されなければ滅びる。だから布施を実践すべきである。施しこそが最高の吉祥。",
+    upright: "調和と施し。富と慈悲の統合。与えることで豊かになる循環。二つの世界をつなぐ人。",
+    reversed: "与えすぎか、溜め込みすぎか。バランスの崩れ。施しが義務になっている。あるいは豊かさへの罪悪感。",
+    body: `商人が庭園の大地に跪き、黄金の壺から水を注いでいる。左には宝石箱、帳簿、金貨の山。右には比丘の托鉢の鉢と蓮の花。背後の祇園精舎では仏陀が説法をしており、孔雀が二羽庭を歩いている。木の枝から天秤が下がり、完璧に釣り合っている。商人の表情は静かで、与えることへの迷いがない。`,
+    question: "あなたは持っているものと、手放すものの釣り合いが取れていますか。"
+  },
+  {
+    num: "XV", nameEn: "THE DEVIL", nameJa: "悪魔", person: "デーヴァダッタ（Devadatta）",
+    img: "https://assets.st-note.com/img/1780365218-PaxrISDJq6M8Nu7FgCWw9XoE.png",
+    gatha: "貪りは最高の罪悪、迷妄はすべてを滅ぼす。慢心からデーヴァダッタも堕ちた、魂のあり方がそのまま運命となる。",
+    upright: "野心の自覚。欲望に支配されている状態への気づき。鎖は外から来ていない、内側から生まれている。",
+    reversed: "執着からの解放の始まり。あるいは自己破壊的な衝動の最高潮。野心が完全に制御を失っている。",
+    body: `暗雲が鎖の形を作る夜空の下、赤みがかった袈裟の比丘が岩の崖に立ち、右腕を高く掲げている。背後には彼に従う比丘たちの顔が影に沈んでいる。右下の山腹では巨岩が転がり落ち、遠くに座する仏陀へと向かっている。足元には割れた托鉢、宝箱の欠片、小蛇。頭上の光輪は黒く燻っている。`,
+    question: "あなたが追い求めているものは、本当に自分のものですか。"
+  },
+  {
+    num: "XVI", nameEn: "THE TOWER", nameJa: "塔", person: "ヴィサーカー（Visakha）",
+    img: "https://assets.st-note.com/img/1780365323-pFfORrTdWCh1bKiULYS7lNcw.png",
+    gatha: "諸行は無常、崩壊の相を持ち、生滅する。生じたものは必ず滅する。その滅こそが安らぎである。",
+    upright: "突然の崩壊の中にある解放。執着していた構造物が落ちる瞬間。崩壊は浄化の別名。",
+    reversed: "崩壊への抵抗。失うことを認められない。あるいは自ら壊したいという衝動を持て余している。",
+    body: `嵐の夜、落雷に打たれて炎を上げる館の前で、女性が両腕を大きく広げ、顔を空へ向けている。逃げるのではなく、受け入れている。足元には砕けた黄金の宝冠と散乱した宝石。川を挟んだ対岸では、嵐の中でも祇園精舎の灯りが揺れずに輝いている。`,
+    question: "あなたは壊れることを、敗北だと思っていますか。"
+  },
+  {
+    num: "XVII", nameEn: "THE STAR", nameJa: "星", person: "キサーゴータミー（Kisagotami）",
+    img: "https://assets.st-note.com/img/1780365390-WqUveY3obSJyLs8B1htmTDwx.png",
+    gatha: "星が輝くように智慧は苦しみを断ち切る。不放逸によって悟りを得、悲しみから解脱を得る。",
+    upright: "希望の回復。悲しみを通り抜けた先の静けさ。癒しは底から始まる。星は最も暗い夜に最も明るく輝く。",
+    reversed: "悲しみの中に留まり続けている。現実を受け入れることができない。星は見えているのに、顔を上げられない。",
+    body: `深夜、村の井戸の傍らに女性が膝をついている。白い布に包まれた小さな束——我が子——を地面に静かに置いた瞬間。涙が頬を伝い、星の光を受けて輝いている。空には一番星が井戸の水面に映り、垂直の光の軸を作っている。傍らに白い芥子の花が一輪。左端の森の縁に、仏陀の淡い光が遠く立っている。`,
+    question: "あなたは悲しみの底まで降りたことがありますか。"
+  },
+  {
+    num: "XVIII", nameEn: "THE MOON", nameJa: "月", person: "スニータ（Sunita）",
+    img: "https://assets.st-note.com/img/1780365506-UVdfX4Ll2GSkqo7FWOQbjARw.png",
+    gatha: "生まれによって賤しいのではない。生まれによって高貴なのでもない。行いによって賤しく、行いによって高貴となる。",
+    upright: "幻想の解体。社会的な仮面が剥がれる瞬間。身分・肩書き・過去が本質ではないことへの気づき。",
+    reversed: "自己否定の深み。他者の目を内面化しすぎている。自分が汚れていると思い込んで顔を伏せている。",
+    body: `夜明け前の薄暗い路地で、不可触民の男が担い棒と籠を下ろしたまま立ち尽くしている。壁には「अस्पृश्य（不可触）」の文字。しかし路地の中央では満月を背負った仏陀がこちらへ向かって歩いてきており、泥の水たまりに蓮の花が咲き始めている。`,
+    question: "あなたが「自分には価値がない」と思い込んでいる根拠は、誰が作ったものですか。"
+  },
+  {
+    num: "XIX", nameEn: "THE SUN", nameJa: "太陽", person: "ジーヴァカ（Jivaka）",
+    img: "https://assets.st-note.com/img/1780365565-KWg3Gea80AwPrVoq4QibfsmT.png",
+    gatha: "健康は最高の幸福、布施は最高の力。智慧は最高の自己の姿、慈悲は最高の喜び。",
+    upright: "生命力の全開。才能の社会への還元。喜びとともに働くこと。捨てられた者が最も多くの命を救う逆転。",
+    reversed: "燃え尽き。与えすぎて自分が空になっている。自分の光から目を背けている。",
+    body: `マンゴー園に降り注ぐ黄金の光の中で、若い医師が両腕を開いて空を仰いでいる。周囲では患者たちが木陰で回復し、弟子たちが薬草を調合している。左手の机には医学書と薬剤、右には比丘の托鉢の列。右下隅には籐の籠——捨て子として産み落とされた場所の記憶。空には鳥が群れをなして飛んでいる。`,
+    question: "あなたが生まれてきたことは、奇跡だったかもしれません。"
+  },
+  {
+    num: "XX", nameEn: "JUDGEMENT", nameJa: "審判", person: "スンダラナンダ（Sundarananda）",
+    img: "https://assets.st-note.com/img/1780365667-gXYvHGieN1KmJah7lqWz0Awn.png",
+    gatha: "嘆きによってではなく、欲望によってでもなく、ただ離欲と仏によって、ナンダよ、美しき者よ、解放される。",
+    upright: "完全な目覚め。過去の清算。執着が解けた瞬間の全身での解放。呼び声に応える勇気。",
+    reversed: "解放の手前で止まっている。もう少しで手放せるのに、また引き戻されている。審判の声が聞こえているのに、耳を塞いでいる。",
+    body: `山頂の岩の上で比丘が両腕を広げ、顔を空へ向けている。頭上では天人たちが雲の上から花を降らせている。左には美しい妻の幻影が霞の中に溶けていき、その足元には黄金の鎖が開いて落ちている。右から夜明けの光が差し込んでいる。岩の割れ目から蓮が一輪咲いている。`,
+    question: "あなたは何かを手放した瞬間、どれほど軽くなりましたか。"
+  },
+  {
+    num: "XXI", nameEn: "THE WORLD", nameJa: "世界", person: "アーナンダ（Ananda）",
+    img: "https://assets.st-note.com/img/1780365692-6BGlIHL2yfD9XinZw7mdE0qK.png",
+    gatha: "すべての教えを聞き、すべての声を記憶した者よ。世界は一人の人間の中に収まる。",
+    upright: "完成と統合。すべての旅の円環。記憶することは愛の行為。世界は一人の人間の中に収まる。",
+    reversed: "完成の手前の停滞。あと一歩が踏み出せない。円環を閉じることへの恐れ。",
+    body: `老いた比丘が蓮の台座の上に立ち、両腕を大きく開いている。目を閉じ、口を少し開いて——記憶から言葉を紡いでいる。黄金の法輪の光の円環が彼を囲み、その周縁にサンスクリットの文字が流れている。円の外側にはこのデッキのすべての人々が配置されている。頭上には菩提樹が大きく枝を広げている。四隅には火・水・土・風の象徴。足元の蓮は千弁。`,
+    question: "あなたが記憶していることの中に、誰かの宝があるかもしれません。"
+  }
+];
+
+// ── ギャラリー構築 ──
+function buildGallery() {
+  const g = document.getElementById('gallery');
+  CARDS.forEach((c, i) => {
+    const d = document.createElement('div');
+    d.className = 'card-thumb';
+    d.innerHTML = `
+      <div class="card-img-wrap">
+        <img src="${c.img}" alt="${c.nameJa}" loading="lazy">
+      </div>
+      <div class="card-label">
+        <div class="card-number">${c.num} — ${c.nameEn}</div>
+        <div class="card-name-ja">${c.nameJa}</div>
+        <div class="card-name-person">${c.person}</div>
+      </div>`;
+    d.onclick = () => openModal(i);
+    g.appendChild(d);
+  });
+}
+
+// ── モーダル ──
+function openModal(i) {
+  const c = CARDS[i];
+  const qHtml = c.question
+    ? `<div class="modal-question">問い：${c.question}</div>` : '';
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-layout">
+      <img class="modal-img" src="${c.img}" alt="${c.nameJa}">
+      <div class="modal-text">
+        <div class="modal-num">${c.num}</div>
+        <div class="modal-name-en">${c.nameEn}</div>
+        <div class="modal-name-ja">${c.nameJa}</div>
+        <div class="modal-person">${c.person}</div>
+        <div class="modal-gatha">${c.gatha}</div>
+        <div class="modal-body">${c.body}</div>
+        ${qHtml}
+        <div class="modal-upright"><span>正位置</span>${c.upright}</div>
+        <div class="modal-reversed"><span>逆位置</span>${c.reversed}</div>
+      </div>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModalBg(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── オラクル ──
+function drawCard() {
+  const i = Math.floor(Math.random() * CARDS.length);
+  const rev = Math.random() < 0.35;
+  const c = CARDS[i];
+  const keyword = rev ? c.reversed : c.upright;
+
+  const res = document.getElementById('oracle-result');
+  res.classList.remove('visible');
+
+  setTimeout(() => {
+    const revBadge = rev
+      ? `<div class="reversed-label">▲ REVERSED — 逆位置</div>` : '';
+    const qHtml = c.question
+      ? `<div class="result-question">問い：${c.question}</div>` : '';
+
+    res.innerHTML = `
+      <div class="result-reveal">
+        <div class="result-img-wrap">
+          <span class="result-corner tl">❖</span>
+          <img class="result-img${rev ? ' reversed' : ''}" src="${c.img}" alt="${c.nameJa}">
+          <span class="result-corner br">❖</span>
+        </div>
+        ${revBadge}
+        <div class="result-num">${c.num} — ${c.nameEn}</div>
+        <div class="result-name-en" style="font-family:'Cinzel',serif;font-size:24px;color:var(--gold2);letter-spacing:.08em;">${c.nameJa}</div>
+        <div class="result-name-ja">${c.person}</div>
+        <div class="result-keyword">${keyword}</div>
+        <div class="divider">❧</div>
+        <div class="result-gatha">${c.gatha}</div>
+        <div class="result-body">${c.body}</div>
+        ${qHtml}
+        <div class="result-upright-rev" style="margin-top:24px;">
+          <div class="pos-box up">
+            <div class="pos-label">正位置</div>
+            <div style="font-size:12px;color:var(--text);">${c.upright}</div>
+          </div>
+          <div class="pos-box rev">
+            <div class="pos-label" style="color:var(--crimson);">逆位置</div>
+            <div style="font-size:12px;color:var(--text);">${c.reversed}</div>
+          </div>
+        </div>
+      </div>`;
+    res.classList.add('visible');
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+// ── タブ ──
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(name + '-screen').classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── 初期化 ──
+window.addEventListener('DOMContentLoaded', buildGallery);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
